@@ -1,3 +1,4 @@
+import type {Viewport} from 'next';
 import type {ReactNode} from 'react';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
@@ -7,7 +8,10 @@ import '../globals.css';
 import '../page-sections.css';
 import '../home-intro.css';
 import '../motion.css';
+import '../phone.css';
 import {caseTransitionScript} from '../../lib/case-transition';
+export const viewport: Viewport = {width: 'device-width', initialScale: 1, viewportFit: 'cover'};
+
 export default async function Layout({children,params}:{children:ReactNode;params:Promise<{lang:string}>}) {
   const {lang} = await params;
   const rtl = lang !== 'en';

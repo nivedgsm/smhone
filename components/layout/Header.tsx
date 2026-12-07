@@ -1,4 +1,5 @@
 import { href, label, launch, nav, services, txt, type Lang, type Settings, wa } from '../../lib/content';
+import {PhoneMenu} from './PhoneMenu';
 import { Brand } from './Brand';
 export function Header({ l, s, path }: {
     l: Lang;
@@ -10,7 +11,7 @@ function MobileNavigation({ l, s, path }: {
     s: Settings;
     path: string;
 }) {
-    return <details className="mobile-menu"><summary><span className="mobile-menu-open" aria-hidden="true">&#9776;</span><span className="mobile-menu-close" aria-hidden="true">&times;</span><span className="menu-label">{txt(l, 'Menu', 'القائمة')}</span></summary><div className="mobile-panel">{(launch ? [['#services', 'Services', 'الخدمات'], ['#work', 'Work', 'الأعمال'], ['#contact', 'Contact', 'اتصل بنا']] : nav).map(n => <a key={n[0]} href={launch ? href(l) + n[0] : href(l, n[0])}>{n[l === 'ar' ? 2 : 1]}</a>)}<div className="mobile-panel-languages"><a href={href('en', path)} lang="en" aria-current={l === 'en' ? 'true' : undefined}>English</a><a href={href('ar', path)} lang="ar" aria-current={l === 'ar' ? 'true' : undefined}>&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</a></div><div className="mobile-panel-contact">{s.phone && <a href={'tel:' + s.phone} dir="ltr">{s.phone}</a>}<a href={'mailto:' + s.email} dir="ltr">{s.email}</a></div><a className="button primary" href={launch ? href(l) + '#contact' : href(l, 'contact/brief')}>{label(l, 'brief')}</a></div></details>;
+    return <PhoneMenu label={txt(l,"Menu","القائمة")}>{(launch ? [['#services', 'Services', 'الخدمات'], ['#work', 'Work', 'الأعمال'], ['#contact', 'Contact', 'اتصل بنا']] : nav).map(n => !launch && n[0] === 'services' ? <details key={n[0]} className="phone-services"><summary>{n[l === 'ar' ? 2 : 1]}</summary><a href={href(l,'services')}>{txt(l,'All services','جميع الخدمات')}</a>{services.map(([slug,en,ar]) => <a key={slug} href={href(l,'services/'+slug)}>{txt(l,en,ar)}</a>)}</details> : <a key={n[0]} href={launch ? href(l) + n[0] : href(l, n[0])}>{n[l === 'ar' ? 2 : 1]}</a>)}<div className="mobile-panel-languages"><a href={href('en', path)} lang="en" aria-current={l === 'en' ? 'true' : undefined}>English</a><a href={href('ar', path)} lang="ar" aria-current={l === 'ar' ? 'true' : undefined}>&#x627;&#x644;&#x639;&#x631;&#x628;&#x64A;&#x629;</a></div><div className="mobile-panel-contact">{s.phone && <a href={'tel:' + s.phone} dir="ltr">{s.phone}</a>}<a href={'mailto:' + s.email} dir="ltr">{s.email}</a></div><a className="button primary" href={launch ? href(l) + '#contact' : href(l, 'contact/brief')}>{label(l, 'brief')}</a></PhoneMenu>;
 }
 function DesktopNavigation({ l, path }: {
     l: Lang;

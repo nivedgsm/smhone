@@ -15,6 +15,6 @@ export function DetailSection({l,items,title,empty}:{l:Lang;items:Item[];title:s
 }
 
 export function DataTable({columns,rows,empty}:{columns:string[];rows:ReactNode[][];empty:string}) {
-  return rows.length ? <div className="company-table-wrap" tabIndex={0}><table className="company-table"><thead><tr>{columns.map(name=><th key={name} scope="col">{name}</th>)}</tr></thead>
-    <tbody>{rows.map((row,index)=><tr key={index}>{row.map((cell,i)=><td key={i}>{cell}</td>)}</tr>)}</tbody></table></div> : <p className="muted">{empty}</p>;
+  return rows.length ? <div className="company-table-wrap"><table className="company-table"><thead><tr>{columns.map(name=><th key={name} scope="col">{name}</th>)}</tr></thead>
+    <tbody>{rows.map((row,index)=><tr key={index}>{row.map((cell,i)=><td key={i}><span className="phone-cell-label" aria-hidden="true">{columns[i]}</span><div>{cell}</div></td>)}</tr>)}</tbody></table></div> : <p className="muted">{empty}</p>;
 }

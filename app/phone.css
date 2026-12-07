@@ -1,0 +1,108 @@
+﻿.phone-cell-label { display: none; }
+
+@media (max-width: 1023px) {
+  .phone-menu-toggle {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    font-size: 1.4rem;
+  }
+
+  .phone-menu-dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    padding: max(12px, env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+      max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+    background: var(--surface);
+    color: var(--text);
+    border: 0;
+    overflow: auto;
+  }
+
+  .phone-menu-close { margin-inline-start: auto; }
+  .phone-menu-dialog .mobile-panel {
+    position: static;
+    min-height: 0;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    gap: 8px;
+  }
+
+  .phone-services summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-block-end: 1px solid var(--line);
+    cursor: pointer;
+  }
+
+  .phone-services summary::after { content: '+'; }
+  .phone-services[open] summary::after { content: '−'; }
+  .phone-services a { margin-inline-start: 16px; margin-block-start: 8px; }
+  html:has(.phone-menu-dialog[open]) { overflow: hidden; }
+  .theme:has(.phone-menu-dialog[open], select:focus, [contenteditable]:focus) .phone-bar { display: none; }
+
+  .theme:has(.phone-bar) {
+    --phone-bar-reserve: calc(65px + env(safe-area-inset-bottom));
+  }
+  .theme:has(.phone-bar) .consent { bottom: calc(var(--phone-bar-reserve) + 8px); }
+}
+
+@media (max-width: 767px) {
+  .work-filter-bar { grid-template-columns: minmax(0, 1fr); }
+  .work-portfolio-grid > article { min-width: 0; }
+  .company-table-wrap { overflow: visible; }
+  .company-table { display: block; min-width: 0; }
+  .company-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .company-table tbody, .company-table tr { display: grid; }
+  .company-table tr { margin-block-end: 12px; border: 1px solid var(--line); }
+  .company-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .phone-cell-label { display: block; font-weight: 600; }
+  .lead-form .form-grid:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .lead-form :is(input:not([type=checkbox], [type=hidden]), select, textarea) {
+    min-width: 0;
+    min-height: 54px;
+    font-size: max(16px, 1rem);
+  }
+  .brief-step-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-block: 8px max(8px, env(safe-area-inset-bottom));
+    background: var(--surface);
+  }
+  .brief-step-actions .primary { flex: 1; }
+}
+
+@media (max-width: 599px) {
+  .hero .hero-content {
+    --hero-pad: var(--pad);
+    padding-block-start: clamp(130px, 25svh, 210px);
+    padding-block-end: 48px;
+  }
+  .theme:has(.phone-bar) .hero .hero-frame { --brand-frame-bottom: 8px; }
+  .hero-content .hero-actions { gap: 8px; }
+  .hero-actions > .film-trigger { min-height: 44px; }
+  .hero .hero-content h1 { font-size: clamp(2rem, 8vw, 2.75rem); }
+  .client-strip { padding-block-start: 16px; }
+}
