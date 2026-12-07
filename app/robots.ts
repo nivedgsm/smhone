@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';import {siteUrl} from '../lib/content';export default function robots():MetadataRoute.Robots{return process.env.SITE_INDEXABLE==='true'?{rules:{userAgent:'*',allow:'/'},sitemap:[`${siteUrl}/sitemap-ar.xml`,`${siteUrl}/sitemap-en.xml`]}:{rules:{userAgent:'*',disallow:'/'}}}

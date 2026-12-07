@@ -1,0 +1,126 @@
+.home-intro {
+  display: none;
+}
+
+.hero-video {
+  opacity: 0;
+  transition: opacity 600ms linear;
+}
+
+.hero-video[data-started] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video, .loop-toggle {
+    display: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-home-intro] .home-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    touch-action: manipulation;
+  }
+
+  html[data-home-intro="revealing"] .home-intro { display: none; }
+
+  .home-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    animation: home-intro-fade-out var(--intro-poster-time) ease-in-out var(--intro-poster-start) both;
+  }
+
+  .home-intro-mark {
+    position: relative;
+    display: block;
+    width: clamp(72px, 10vw, 128px);
+    animation:
+      home-intro-dock var(--intro-dock-time) cubic-bezier(.45, 0, .25, 1) var(--intro-dock-start) both,
+      home-intro-fade-out 150ms ease-out var(--intro-brand-start) both;
+  }
+
+  .home-intro-beam {
+    transform-box: fill-box;
+    animation: home-intro-rise var(--intro-beam-time) var(--motion-reveal-ease) var(--intro-ink-time) both;
+  }
+
+  .home-intro-corner {
+    fill: var(--bone);
+    animation: home-intro-close var(--intro-frame-time) var(--motion-reveal-ease) var(--intro-frame-start) both;
+  }
+
+  .home-intro-corner-start { --corner-offset: -10px; }
+  .home-intro-corner-end { --corner-offset: 10px; }
+
+  html[data-home-intro] .header .brand {
+    animation: home-intro-fade-in 150ms ease-out var(--intro-brand-start) both;
+  }
+
+  html[data-home-intro] .consent {
+    visibility: hidden;
+  }
+
+  html[data-home-intro] :is(.header .navigation, .header .head-actions, .phone-bar) { --intro-step: 0; }
+  html[data-home-intro] .hero-content > .eyebrow { --intro-step: 1; }
+  html[data-home-intro] .hero-content > h1 { --intro-step: 2; }
+  html[data-home-intro] .hero-content > .lede { --intro-step: 3; }
+  html[data-home-intro] .hero-actions { --intro-step: 4; }
+  html[data-home-intro] .hero-frame { --intro-step: 5; }
+  html[data-home-intro] .loop-toggle { --intro-step: 6; }
+  html[data-home-intro] :is(.scroll-cue, .hero-index) { --intro-step: 7; }
+
+  html[data-home-intro] :is(.header .navigation, .header .head-actions, .phone-bar,
+    .hero-content > *, .loop-toggle, .hero-index) {
+    animation: home-intro-reveal var(--intro-reveal-time) var(--motion-reveal-ease)
+      calc(var(--intro-hero-start) + var(--intro-step) * var(--intro-stagger)) both;
+  }
+
+  html[data-home-intro] .hero-frame::before,
+  html[data-home-intro] .hero-frame::after {
+    animation: home-intro-close 400ms var(--motion-reveal-ease)
+      calc(var(--intro-hero-start) + var(--intro-step) * var(--intro-stagger)) both;
+  }
+
+  .hero-frame::before { --corner-offset: -8px; }
+  .hero-frame::after { --corner-offset: 8px; }
+
+  @keyframes home-intro-rise {
+    from { clip-path: inset(100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+
+  @keyframes home-intro-close {
+    from { opacity: 0; transform: translate(var(--corner-offset), var(--corner-offset)); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+
+  @keyframes home-intro-dock {
+    from { transform: translate(0, 0) scale(1); }
+    to {
+      transform: translate(var(--intro-x, 0px), var(--intro-y, 0px)) scale(var(--intro-scale, .25));
+    }
+  }
+
+  @keyframes home-intro-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes home-intro-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes home-intro-reveal {
+    from { opacity: 0; transform: translateY(var(--motion-distance)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

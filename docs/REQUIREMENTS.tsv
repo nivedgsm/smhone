@@ -1,0 +1,250 @@
+Rule ID	Priority	Source brief requirement	Verification status
+NAV-1	MUST	/ redirects to /ar/ with a permanent redirect. Never redirect by IP address or browser language. If a visitor chose English on an earlier visit, / may send them to /en/ .	Review / acceptance pending
+NAV-2	MUST	Every page exists in both languages at the same path. English addresses replace /ar/ with /en/ .	Review / acceptance pending
+NAV-3	MUST	The language switch opens the same page in the other language. It never sends the visitor back to Home.	Review / acceptance pending
+NAV-4	MUST	Slugs are English, lower case, with hyphens, in both languages. Addresses end with a slash. A slug never changes after launch. If one must, the old address redirects with a 301.	Review / acceptance pending
+NAV-5	MUST	Filters on Work and Insights live in the query string, for example ?sector=industrial&year=2026 . The canonical address stays the index page.	Review / acceptance pending
+NAV-6	MUST	Menu order is fixed: Work, Services, Studio, About, Insights, Contact. In Arabic the same order runs from the right.	Review / acceptance pending
+NAV-7	MUST	Right side of the header: the language switch as a word (‫ العربية‬on English pages, English on Arabic pages, never a flag), a WhatsApp icon button, and “Start a project”.	Review / acceptance pending
+NAV-8	MUST	The header sticks to the top. It is clear over the hero and solid after 80 px of scroll. It slides away when the visitor scrolls down and returns when they scroll up.	Review / acceptance pending
+NAV-9	MUST	Services opens a wide menu on click, tap, Enter or Space. Not on hover alone. Esc closes it. Each service shows its name and one line. The right column shows one case study chosen in the CMS.	Review / acceptance pending
+NAV-10	MUST	About opens a short menu: About and team, Credentials, Press, Talent and crew, Careers.	Review / acceptance pending
+NAV-11	MUST	"The current page is marked with a 2 px underline and aria-current=""page"" ."	Review / acceptance pending
+NAV-12	MUST	The menu exists once in the HTML. One set of links serves desktop and mobile.	Review / acceptance pending
+NAV-13	MUST	On phones the menu opens full screen with the same order. Services expands in place. The language switch, phone, email and “Start a project” sit inside it (chapter 14).	Review / acceptance pending
+NAV-14	MUST	Every page below the first level has breadcrumbs, with BreadcrumbList data.	Review / acceptance pending
+NAV-15	MUST	“Start a project” opens the brief builder. On a service page or a case study it opens with that service already chosen.	Review / acceptance pending
+NAV-16	MUST	WhatsApp links use https://wa.me/<number>?text= with a short message that names the page, in the page language. One number across the whole site, set once in the CMS.	Review / acceptance pending
+NAV-17	MUST	Every address on the current WordPress site redirects with a 301 to its nearest new page. You supply the redirect list for approval two weeks before launch. The old portfolio address, smhone.myportfolio.com, is closed or pointed to Work on the same day.	Review / acceptance pending
+DS-1	MUST	Ember fill is kept for the action that brings in work. “Start a project” in the header, “Brief” in the phone bar, and the one main button of a closing section or a form: Send brief, Request a booking, Email procurement. Never two in one section. Every other button is strong or quiet.	Review / acceptance pending
+DS-2	MUST	The label on Ember is Studio Ink. Never white.	Review / acceptance pending
+DS-3	MUST	Ember covers less than a tenth of any screen: the beam and that one button, nothing else.	Review / acceptance pending
+DS-4	MUST	Never place Ember on Teal. Never use Steel on a light surface.	Review / acceptance pending
+DS-5	MUST	No colour outside this palette, except in footage and photographs, and the two error colours in the token table.	Review / acceptance pending
+DS-6	MUST	Arabic text is set about 12% larger than Latin at the same level, with more line height: 1.3 for headings, 1.75 for body.	Review / acceptance pending
+DS-7	MUST	Never letter-space Arabic. Never set Arabic in italics. Labels are upper case with 0.08 em spacing in Latin only.	Review / acceptance pending
+DS-8	MUST	Western digits, 0 to 9, in both languages. Phone numbers, emails and addresses of web pages always run left to right.	Review / acceptance pending
+DS-9	MUST	Two weights per script, 400 and 600. Four font files at most, 160 KB in total, WOFF2, subset, font-display: swap .	Review / acceptance pending
+DS-10	MUST	Headings in sentence case. Lines of body text between 45 and 75 characters.	Review / acceptance pending
+HOME-1	MUST	Sections appear in the order shown. An editor can switch a section off but cannot reorder them.	Review / acceptance pending
+HOME-2	MUST	Hero height is 85 to 90% of the screen: min(90svh, 900px) . Never 100%. The next section is visible on the bottom edge at 1440 × 900, at 1366 × 768 and on phones.	Review / acceptance pending
+HOME-3	MUST	"The LCP element is the hero poster, AVIF or WebP, 120 KB or less, in the HTML with fetchpriority=""high"" . The video is attached after the page has loaded."	Review / acceptance pending
+HOME-4	MUST	The loop is muted, plays inline, has a visible pause button, and stops when it leaves the screen or the tab is hidden. Visitors with reduced motion or data saver get the poster only.	Review / acceptance pending
+HOME-5	MUST	“Watch showreel” opens the player with sound, captions on in the page language. Esc closes it and focus returns to the button.	Review / acceptance pending
+HOME-6	MUST	No carousel. Nothing advances by itself. Nothing pops up on arrival except the cookie banner.	Review / acceptance pending
+HOME-7	MUST	The headline and the sentence under it are real text in the HTML. Never part of an image or a video.	Review / acceptance pending
+HOME-8	MUST	Every word, featured item and logo on Home is edited in the CMS, in both languages.	Review / acceptance pending
+HOME-9	MUST	Client logos are SVG, one colour, 32 px high at most, each with the client name as its text alternative.	Review / acceptance pending
+HOME-10	MUST	Hover previews load only when a card is hovered, only on devices with a pointer. 3 to 5 seconds, 1 MB or less each.	Review / acceptance pending
+HOME-11	MUST	Home weighs 1.5 MB or less before any video plays (chapter 23).	Review / acceptance pending
+WORK-1	MUST	Each case study has its own address, title, description and share image, in both languages.	Review / acceptance pending
+WORK-2	MUST	Going from the grid into a case study uses a View Transition: the card picture grows into the film frame in 400 to 600 ms. Browsers without the feature load the page normally.	Review / acceptance pending
+WORK-3	MUST	The back button returns to the same scroll position with the same filters.	Review / acceptance pending
+WORK-4	MUST	A filter that returns nothing shows one line, “No projects match these filters”, and a button that clears them.	Review / acceptance pending
+WORK-5	MUST	A case study cannot be published until the CMS holds: the permission date, approved Arabic and English, captions in both languages, and at least three stills.	Review / acceptance pending
+WORK-6	MUST	Films are streamed from Mux. No MP4 file is placed directly in a page.	Review / acceptance pending
+WORK-7	MUST	Structured data on each case study: CreativeWork with a VideoObject that carries name, description, thumbnail, upload date, duration and transcript.	Review / acceptance pending
+WORK-8	SHOULD	Eight to twelve case studies at launch, at least three of them industrial or government.	Review / acceptance pending
+SVC-1	MUST	All eight pages use one template. A section with no content hides itself. No empty headings.	Review / acceptance pending
+SVC-2	MUST	The Services index at /services/ shows the eight services as the bento grid from Home, then the five-step process and the closing section.	Review / acceptance pending
+SVC-3	MUST	Each page states what the service is in its first sentence, in words a buyer would type into a search engine.	Review / acceptance pending
+SVC-4	MUST	The reel loads as a poster. It plays on click.	Review / acceptance pending
+SVC-5	MUST	Every service page links to Credentials.	Review / acceptance pending
+SVC-6	MUST	Questions and answers are in the HTML and carry FAQPage data. Each page carries Service data.	Review / acceptance pending
+SVC-7	SHOULD	An “Equipment highlights” strip of four to six items, drawn from the equipment list, on Film and video, Music and audio, Photography, and Events and live.	Review / acceptance pending
+SVC-8	MAY	A service page may show a “from” price or a typical range in riyals, if SMH One’s sales team agrees.	Review / acceptance pending
+STU-1	MUST	Pictures on this page may reveal as the visitor scrolls, using CSS animation-timeline with a static fallback. The scroll itself is never taken over.	Review / acceptance pending
+STU-2	MUST	The 360 tour is not downloaded until asked for. 6 MB or less per room.	Review / acceptance pending
+STU-3	MUST	The equipment list is imported once from SMH One’s spreadsheet, then kept in the CMS. Asset codes stay private.	Review / acceptance pending
+STU-4	MUST	At launch, booking is a request form. Live availability is a later phase (chapter 32).	Review / acceptance pending
+STU-5	MUST	The page carries LocalBusiness data: address, map position, opening hours, phone.	Review / acceptance pending
+STU-6	SHOULD	Each space card links to case studies that were made in that space.	Review / acceptance pending
+CRED-1	MUST	Nothing on this page is written, translated or changed by AI.	Review / acceptance pending
+CRED-2	MUST	Only documents that are held and valid appear. The CMS stores each expiry date and will not show an expired row.	Review / acceptance pending
+CRED-3	MUST	Registration numbers are selectable text, left to right, never images.	Review / acceptance pending
+CRED-4	MUST	PDFs are tagged for accessibility and named clearly, for example SMH-One-Commercial-Registration.pdf .	Review / acceptance pending
+CRED-5	MUST	The page has a print style sheet and prints cleanly on A4. Procurement officers print it.	Review / acceptance pending
+CRED-6	MUST	The company profile downloads in one click. No form in front of it.	Review / acceptance pending
+CRED-7	MUST	Linked from the footer, the About menu, the Home band and every service page.	Review / acceptance pending
+CRED-8	MUST	Organization data on this page carries the legal name, the VAT number and the Commercial Registration number.	Review / acceptance pending
+FORM-1	MUST	Labels sit above the fields and stay visible. A placeholder is never the only label.	Review / acceptance pending
+FORM-2	MUST	Errors appear in words next to the field, say how to fix the problem, and never clear what the visitor typed. On send, focus moves to the first error.	Review / acceptance pending
+FORM-3	MUST	The form sends without JavaScript. Scripts only improve it.	Review / acceptance pending
+FORM-4	MUST	Spam protection is Cloudflare Turnstile, a hidden trap field and a rate limit. No picture puzzles.	Review / acceptance pending
+FORM-5	MUST	After sending: a confirmation with a reference number, what happens next and a WhatsApp button. The sender gets an email copy in their language. The lead is in the CRM and in info@smhone.com within 60 seconds.	Review / acceptance pending
+FORM-6	MUST	"Email, phone and web address fields are dir=""ltr"" with the right inputmode and autocomplete ."	Review / acceptance pending
+FORM-7	MUST	Amounts are in Saudi riyals only.	Review / acceptance pending
+FORM-8	MUST	No file uploads. Visitors paste a link to a reference or a portfolio.	Review / acceptance pending
+FORM-9	MUST	The same field components serve the Studio booking request and the Talent application.	Review / acceptance pending
+FORM-10	MUST	Enquiries are kept for 24 months, then deleted (chapter 26).	Review / acceptance pending
+ABOUT-1	MUST	The founder and the leadership team are shown by name, each with a real portrait, a title and a bio of 40 words or fewer, in both languages. No stock faces, no drawings, no AI portraits.	Review / acceptance pending
+ABOUT-2	MUST	The founder’s message is 80 to 120 words, written by the founder and signed with name and title. Nobody else’s words are put in the founder’s mouth, and nothing in it is written by AI.	Review / acceptance pending
+ABOUT-3	MUST	All portraits share one style: the same background, light and crop, 4:5. SMH One’s own photographers take them.	Review / acceptance pending
+ABOUT-4	MUST	A leader may link to a LinkedIn profile. No personal phone number or personal email address appears anywhere on the site.	Review / acceptance pending
+ABOUT-5	MUST	Every person shown has agreed in writing, and the date is kept in the CMS. A person who leaves is removed within five working days.	Review / acceptance pending
+ABOUT-6	MUST	Ownership is stated once and plainly: “Part of SMH Group” in the story, and the legal entity on the Credentials page.	Review / acceptance pending
+ABOUT-7	MUST	Each leader carries Person data, tied to the Organization, with the LinkedIn address as sameAs .	Review / acceptance pending
+ABOUT-8	SHOULD	Beyond the leadership, the team is shown in photographs from real jobs. No wall of headshots.	Review / acceptance pending
+STATE-1	MUST	First load. Pages arrive as finished HTML from the server. No spinners and no blank shells while scripts start.	Review / acceptance pending
+STATE-2	MUST	Changing a filter. The old results stay on screen until the new ones are ready. The layout does not jump.	Review / acceptance pending
+STATE-3	MUST	Empty. Every list has an empty state: one sentence and one action. For example, “No open calls right now. See our work.”	Review / acceptance pending
+STATE-4	MUST	Error. Forms and players fail in words, with a way forward: try again, or message us on WhatsApp.	Review / acceptance pending
+STATE-5	MUST	Long text. Every component is tested with text 40% longer than the design, in both languages, and with one very long word.	Review / acceptance pending
+STATE-6	MUST	Missing media. A flat panel in the surface colour with the title on it. Never a broken-image icon. Never a stock picture.	Review / acceptance pending
+STATE-7	MUST	No JavaScript. Content, menus and forms still work.	Review / acceptance pending
+STATE-8	MUST	Print. Credentials, case studies and articles print cleanly on A4, without menus or bars.	Review / acceptance pending
+STATE-9	MUST	Zoom. At 200% text size and at 400% browser zoom, nothing is cut off and nothing needs sideways scrolling.	Review / acceptance pending
+MOB-1	MUST	Design starts at 390 px wide and is tested down to 360 px. The phone layout is designed first. The desktop follows from it.	Review / acceptance pending
+MOB-2	MUST	A bar at the bottom of every page: WhatsApp, Call, Brief. 64 to 72 px tall plus the safe area of the device. “Brief” is Ember. The other two are neutral.	Review / acceptance pending
+MOB-3	MUST	The bar hides when the menu is open, inside the brief builder, and while the keyboard is open. The cookie banner sits above it and never under it.	Review / acceptance pending
+MOB-4	MUST	Every control is 44 by 44 px or larger, with 8 px or more between neighbours.	Review / acceptance pending
+MOB-5	MUST	Nothing depends on hover. No parallax. No custom cursor. Scroll effects reduce to simple fades.	Review / acceptance pending
+MOB-6	MUST	The hero loop for phones is 720p and 2.5 MB or less. With data saver on, the poster stays and no video loads.	Review / acceptance pending
+MOB-7	MUST	Full-height sections use svh units, so browser bars do not cut the layout.	Review / acceptance pending
+MOB-8	MUST	Forms are one column with the right keyboard for each field. The brief builder shows three or four fields per step with a fixed “Next” button.	Review / acceptance pending
+MOB-9	MUST	Tables become stacked cards. Nothing scrolls sideways except rows of chips.	Review / acceptance pending
+MOB-10	MUST	The open menu traps focus. The back button and Esc close it.	Review / acceptance pending
+MOB-11	MUST	Phone numbers are tel: links. WhatsApp links open the app.	Review / acceptance pending
+MOB-12	MUST	The site works in landscape and with text enlarged to 200%. Speed is accepted on a mid-range Android phone over 4G (chapter 31).	Review / acceptance pending
+RTL-1	MUST	"Arabic pages carry <html lang=""ar"" dir=""rtl""> . English pages carry lang=""en"" dir=""ltr"" ."	Review / acceptance pending
+RTL-2	MUST	CSS logical properties only: margin-inline-start , padding-inline , inset-inline-end . Physical left and right are used only for the things that must not mirror.	Review / acceptance pending
+RTL-3	MUST	One set of components serves both directions. No second style sheet for Arabic. No whole layout flipped with a transform.	Review / acceptance pending
+RTL-4	MUST	"Latin names, numbers with units, emails and phone numbers inside Arabic text are wrapped in <bdi> or dir=""ltr"" , so punctuation does not jump. Email, phone and web address fields run left to right in both languages."	Review / acceptance pending
+RTL-5	MUST	Separate font files per script with unicode-range , so an English page does not download Arabic letters it does not use.	Review / acceptance pending
+RTL-6	MUST	Dates are Gregorian, written as 14 June 2027 and 14 2027 ‫يونيو‬. Western digits in both.	Review / acceptance pending
+RTL-7	MUST	Arabic search ignores diacritics and treats the forms of alef, and of taa marbuta and haa, as the same letter.	Review / acceptance pending
+RTL-8	MUST	Counts use the correct Arabic plural form, one, two, few or many, through message formats. Never by joining a number to a fixed word.	Review / acceptance pending
+RTL-9	MUST	Every component is reviewed in both directions with long text before it is accepted. Screenshots of both are part of your delivery.	Review / acceptance pending
+MOT-1	MUST	Motion explains something: where a thing came from, or what just changed. Nothing moves for decoration.	Review / acceptance pending
+MOT-2	MUST	Only transform , opacity and clip-path are animated. Never properties that change layout.	Review / acceptance pending
+MOT-3	MUST	Effects that follow the scroll use CSS animation-timeline inside @supports . Without support the element is simply visible. No script listens to scroll in order to animate.	Review / acceptance pending
+MOT-4	MUST	The scroll is never taken over. No smooth-scroll library, no pinned sections that trap the visitor, no sideways scroll driven by vertical scroll.	Review / acceptance pending
+MOT-5	MUST	With prefers-reduced-motion: reduce : no intro, no loop, no reveals, no page transitions. Only fades of 150 ms or less.	Review / acceptance pending
+MOT-6	MUST	An element reveals once. It does not animate again when the visitor scrolls back.	Review / acceptance pending
+MOT-7	MUST	Content never waits for an animation. Everything is in the HTML and readable even if the animation does not run.	Review / acceptance pending
+MOT-8	MUST	Page transitions use the View Transitions API, with a named shared element from the card picture to the film. Browsers without it load the page normally.	Review / acceptance pending
+MOT-9	MUST	The first-visit intro plays on Home only, once per browser, in 1.5 s or less. A click, tap, key or scroll skips it. It is inline SVG and CSS, under 10 KB, and it never delays LCP.	Review / acceptance pending
+MOT-10	MUST	Hover previews start after 150 ms of hover and stop when the pointer leaves.	Review / acceptance pending
+MOT-11	MUST	On phones: no parallax, and reveals reduce to a fade with 8 px of movement.	Review / acceptance pending
+MOT-12	MUST	No sound without a click. No custom cursor. No effect that follows the pointer.	Review / acceptance pending
+MOT-13	MUST	Arabic words are never split into single letters for an animation. It breaks the joins between letters. Animate by word or by line.	Review / acceptance pending
+MOT-14	MUST	No animation library on content pages by default. If you propose one, it counts against the JavaScript budget in chapter 23.	Review / acceptance pending
+MOT-15	MUST	Motion holds 60 frames per second on the test phone in the hero and in the Work grid.	Review / acceptance pending
+MOT-16	MAY	If a variable font is used within the font budget, the hero headline may ease its weight once as it appears.	Review / acceptance pending
+VID-1	MUST	The hero loop is 6 to 10 seconds, loops without a visible cut, and has no audio track at all.	Review / acceptance pending
+VID-2	MUST	Two versions: 1080p for desktop, 6 MB or less, and 720p for phones, 2.5 MB or less. H.264 for every browser, with AV1 or HEVC offered where supported.	Review / acceptance pending
+VID-3	MUST	The poster is a frame of the loop, AVIF with a WebP fallback, 120 KB or less at 1920 px wide, with smaller sizes in srcset .	Review / acceptance pending
+VID-4	MUST	"Markup: <video muted playsinline loop preload=""none"" poster> . Sources are attached after the load event."	Review / acceptance pending
+VID-5	MUST	A pause button is always visible. The loop also pauses when it leaves the screen or the tab is hidden.	Review / acceptance pending
+VID-6	MUST	No loop when the visitor has data saver or reduced motion on, or the connection reports 2G or 3G. The poster stays.	Review / acceptance pending
+VID-7	MUST	No words are baked into the footage. The edit keeps the lower left and lower right of the frame free of faces and text, so the headline reads in both languages.	Review / acceptance pending
+VID-8	MUST	Every film is streamed with adaptive HLS from Mux. The player is square-cornered and in brand colours, with no third-party logo.	Review / acceptance pending
+VID-9	MUST	Captions in Arabic and English, as WebVTT, on every film. Caption language follows the page. In the showreel player captions are on by default.	Review / acceptance pending
+VID-10	MUST	A transcript in both languages sits under each film, folded away until opened.	Review / acceptance pending
+VID-11	MUST	Every player control works with the keyboard and is labelled in the page language.	Review / acceptance pending
+VID-12	MUST	Nothing plays with sound until the visitor clicks. No YouTube or Vimeo embeds on the main pages.	Review / acceptance pending
+VID-13	MUST	Each film has a poster and VideoObject data: name, description, thumbnail, upload date, duration, transcript.	Review / acceptance pending
+VID-14	MUST	SMH One delivers masters as ProRes or high-bitrate H.264, 16:9, 1080p or 4K, 25 frames per second, mixed to about minus 14 LUFS. Vertical clips are delivered as 9:16.	Review / acceptance pending
+VID-15	MUST	Player events are measured: start, 25%, 50%, 75%, finished (chapter 27).	Review / acceptance pending
+AI-1	MUST	The brief builder works without the AI step. If the model takes more than 8 seconds or fails, the brief is the plain list of answers and the visitor is not told anything went wrong.	Review / acceptance pending
+AI-2	MUST	Only the eight answers are sent to the model. Never the visitor’s name, email or phone.	Review / acceptance pending
+AI-3	MUST	The model may not add facts, prices, dates or promises. The server checks the output and drops any amount of money other than the visitor’s own budget range.	Review / acceptance pending
+AI-4	MUST	The Arabic summary is written directly in Arabic. It is never a translation of the English one.	Review / acceptance pending
+AI-5	MUST	Three summaries per visit at most, behind Turnstile and a rate limit.	Review / acceptance pending
+AI-6	MUST	The answers and the final text are stored in the CRM. Model logs are deleted after 90 days.	Review / acceptance pending
+AI-7	MUST	The assistant answers only from published pages of this site: case studies, services, studio, insights, questions and the public part of Credentials. If it finds nothing, it says so and offers a person.	Review / acceptance pending
+AI-8	MUST	Every answer shows its sources as links.	Review / acceptance pending
+AI-9	MUST	It never gives prices, quotes, legal or safety statements, never names a client who is not public on the site, and never comments on other companies.	Review / acceptance pending
+AI-10	MUST	Handover: with the visitor’s agreement, a WhatsApp message is prepared with a short summary of the conversation, or the brief builder opens with the fields filled in.	Review / acceptance pending
+AI-11	MUST	No account and no personal details are asked for in the chat. A short notice appears before the first message. Conversations are deleted after 90 days and are not used to train any model.	Review / acceptance pending
+AI-12	MUST	The model sits behind one internal interface, so it can be replaced within a day.	Review / acceptance pending
+AI-13	MUST	A fixed set of 50 real questions in Arabic and English is run every month and before every change. A change ships only if the set passes.	Review / acceptance pending
+AI-14	MUST	Limits: messages per visit, requests per address, and a monthly spending alert.	Review / acceptance pending
+AI-15	MUST	The panel works with the keyboard and with screen readers. New answers are announced.	Review / acceptance pending
+TECH-1	MUST	Pages are built on the server and cached at the edge. A change published in the CMS is live within 60 seconds.	Review / acceptance pending
+TECH-2	MUST	JavaScript reaches the browser only for parts that need it: menus, filters, players, forms, consent.	Review / acceptance pending
+TECH-3	MUST	Nothing needed for the first view is fetched by the browser after load.	Review / acceptance pending
+TECH-4	MUST	Every added package is weighed against the budget in chapter 23. No jQuery, no carousel library, no interface kit that fights the design system.	Review / acceptance pending
+TECH-5	MUST	Third-party scripts are limited to GA4, Clarity, Turnstile and the Mux player. Anything else needs written approval.	Review / acceptance pending
+TECH-6	MUST	Secrets live in environment settings, never in the repository. Keys are rotated at handover.	Review / acceptance pending
+TECH-7	MUST	Four environments: local, preview for each change, staging, production. Staging is password-protected and hidden from search engines.	Review / acceptance pending
+TECH-8	MUST	Checks run on every change and block a release when they fail: types, lint, tests for forms and language helpers, axe, and the speed budget.	Review / acceptance pending
+TECH-9	MUST	The Sanity dataset is exported every night to storage owned by SMH One.	Review / acceptance pending
+TECH-10	MUST	Browsers: the last two versions of Chrome, Edge, Firefox and Safari, Safari on iOS 18 and later, and Samsung Internet. Older browsers get a working, simpler page.	Review / acceptance pending
+TECH-11	MUST	Personal data from forms and AI logs is stored in a Saudi cloud region where practical. Public pages may be served from the global edge.	Review / acceptance pending
+TECH-12	MUST	Documentation in the repository: how to run it, how it is put together, how to add a component or a page type, how to change a key.	Review / acceptance pending
+TECH-13	MUST	Go-live follows a written plan agreed one week before: DNS, redirects, checks, and how to return to the previous site within an hour.	Review / acceptance pending
+CMS-1	MUST	Editors build pages from fixed components. No free HTML, no colour or font pickers, no drag-and-drop page builder.	Review / acceptance pending
+CMS-2	MUST	Arabic and English fields sit side by side in each document, with a marker that shows which language is still incomplete.	Review / acceptance pending
+CMS-3	MUST	Required fields are enforced: a text alternative in both languages for every picture, captions in both languages for every film.	Review / acceptance pending
+CMS-4	MUST	Preview shows the real page, in both languages and at phone width, before anything is published.	Review / acceptance pending
+CMS-5	MUST	Editors upload the original picture and set a focal point. The system makes the sizes, crops and formats.	Review / acceptance pending
+CMS-6	MUST	Fields with a length limit show a counter: titles 60 characters, summaries 160.	Review / acceptance pending
+CMS-7	MUST	Thirty days before a credential expires the editor gets an email. On the expiry date the row hides itself.	Review / acceptance pending
+CMS-8	MUST	Every change is logged with the person and the time. Any earlier version can be restored.	Review / acceptance pending
+CMS-9	MUST	Sign-in to the CMS uses the company account with two-step verification.	Review / acceptance pending
+CMS-10	MUST	Nothing is migrated automatically from WordPress. All content is entered fresh from the approved Arabic and English text.	Review / acceptance pending
+CMS-11	MUST	Training: two recorded sessions, one for editors and one for admins, and a short written guide in both languages.	Review / acceptance pending
+CMS-12	MUST	After training, an editor can publish a case study in both languages, unaided, in 30 minutes. This is an acceptance test (chapter 31).	Review / acceptance pending
+INT-1	MUST	Every enquiry carries its source page, language, service, campaign tags, consent choices and time.	Review / acceptance pending
+INT-2	MUST	An enquiry reaches the CRM and the inbox within 60 seconds. A failure raises an alert to the developer and to	Review / acceptance pending
+INT-3	MUST	The visitor receives an automatic reply in their own language, with a reference number.	Review / acceptance pending
+INT-4	MUST	Every account is opened in SMH One’s name with a company email address. The developer works through delegated access.	Review / acceptance pending
+INT-5	MUST	The website keeps no enquiry data of its own beyond the 30-day retry queue.	Review / acceptance pending
+INT-6	MUST	Incoming webhooks are verified by signature.	Review / acceptance pending
+SEO-1	MUST	Every page is finished HTML from the server and can be read without JavaScript.	Review / acceptance pending
+SEO-2	MUST	Each page has its own title, 60 characters or fewer, and description, 155 or fewer, in its own language. Arabic pages have Arabic titles.	Review / acceptance pending
+SEO-3	MUST	Each page names itself as canonical. Language pairs point to each other with hreflang: ar-SA , en , and x- default to the Arabic page.	Review / acceptance pending
+SEO-4	MUST	og:locale is ar_SA or en_US . Each page has a share image of 1200 × 630 px in the brand design.	Review / acceptance pending
+SEO-5	MUST	One XML sitemap per language, listed in robots.txt and submitted to Search Console.	Review / acceptance pending
+SEO-6	MUST	One H1 per page. Headings in order. Link text that says where the link goes.	Review / acceptance pending
+SEO-7	MUST	Unknown addresses return a real 404. Old addresses return a 301 to their new page.	Review / acceptance pending
+SEO-8	MUST	Filtered views and the search results page are not indexed.	Review / acceptance pending
+SEO-9	MUST	Pictures have descriptive file names, set width and height, and load lazily below the first screen.	Review / acceptance pending
+SEO-10	MUST	Staging is closed to search engines. Production opens to them on launch day and no earlier.	Review / acceptance pending
+SEO-11	MUST	Structured data validates in Google’s Rich Results Test for every page type in the table below.	Review / acceptance pending
+PERF-1	MUST	The budget applies to every page type, in both languages. It is checked on every change and fails the release when it is exceeded.	Review / acceptance pending
+PERF-2	MUST	The largest picture of the first screen is in the HTML with high priority. Nothing in the first screen is lazy- loaded.	Review / acceptance pending
+PERF-3	MUST	Every picture and film frame has its width and height set, so nothing shifts as the page loads.	Review / acceptance pending
+PERF-4	MUST	The two font files used in the first screen are preloaded. A matched fallback font keeps the layout still while they load.	Review / acceptance pending
+PERF-5	MUST	Scripts are split per page. Sections that do not need script ship none.	Review / acceptance pending
+PERF-6	MUST	Static files are cached for a year under names that change with their content. HTML is cached at the edge and refreshed on publish.	Review / acceptance pending
+PERF-7	MUST	Real-user monitoring runs from launch day and alerts at the levels in the table.	Review / acceptance pending
+PERF-8	MUST	A release that breaks the budget is fixed or rolled back within two working days.	Review / acceptance pending
+SEC-1	MUST	HTTPS everywhere, with HSTS.	Review / acceptance pending
+SEC-2	MUST	Security headers earn grade A on securityheaders.com: Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and a rule against framing by other sites.	Review / acceptance pending
+SEC-3	MUST	Forms are validated on the server, protected by Turnstile, a trap field and a rate limit. Everything a visitor types is treated as untrusted when it is shown again.	Review / acceptance pending
+SEC-4	MUST	The site reads content with a read-only token. Tokens that can write exist only on the server.	Review / acceptance pending
+SEC-5	MUST	No dependency with a known high-severity flaw at launch. Update requests are reviewed every month.	Review / acceptance pending
+SEC-6	MUST	CMS, hosting, repository, Mux, CRM and DNS use named accounts with two-step verification. No shared passwords.	Review / acceptance pending
+SEC-7	MUST	A restore from backup is tested once before launch.	Review / acceptance pending
+SEC-8	MUST	Logs are kept 30 days and hold no personal data.	Review / acceptance pending
+SEC-9	MUST	AI endpoints treat page content and visitor input as data, never as instructions. The assistant has no tools that can change anything. Its output is cleaned before display.	Review / acceptance pending
+SEC-10	MUST	The domain smhone.com is in a registrar account owned by SMH One, with two-step verification, automatic renewal and a transfer lock.	Review / acceptance pending
+SEC-11	MUST	Email from the domain is authenticated with SPF, DKIM and DMARC.	Review / acceptance pending
+SEC-12	MUST	A one-page incident plan names who is called and in what order, including the duty to notify SDAIA within 72 hours of a personal-data breach where the law requires it.	Review / acceptance pending
+SEC-13	SHOULD	A vulnerability scan every quarter, and a short penetration test of the forms and AI endpoints before launch.	Review / acceptance pending
+SEC-14	SHOULD	The Saudi versions of the name, smhone.sa and smhone.com.sa, are registered through a licensed registrar with the Commercial Registration, and redirect to smhone.com.	Review / acceptance pending
+PRIV-1	MUST	Nothing except necessary cookies and scripts runs before consent. This is checked in the browser’s network panel.	Review / acceptance pending
+PRIV-2	MUST	No box is ticked in advance. Rejecting is as easy as accepting. The site works fully after “Reject all”.	Review / acceptance pending
+PRIV-3	MUST	GA4 with Consent Mode and Microsoft Clarity start only after the visitor allows Analytics. Advertising pixels start only after Marketing.	Review / acceptance pending
+PRIV-4	MUST	The privacy notice, in both languages, says what data is collected, why, on what legal basis, who receives it, whether it leaves the Kingdom, how long it is kept, the visitor’s rights and whom to contact. Cookie and analytics data are named in it.	Review / acceptance pending
+PRIV-5	MUST	Marketing by email, WhatsApp or SMS needs its own tick box, unticked by default. The wording and the time of consent are stored. Every message has a way to stop.	Review / acceptance pending
+PRIV-6	MUST	Retention periods in the table are enforced by automatic deletion.	Review / acceptance pending
+PRIV-7	MUST	Personal data is stored in a Saudi cloud region where practical. Where a service keeps it outside the Kingdom, the privacy notice says so and gives the legal ground.	Review / acceptance pending
+PRIV-8	MUST	Requests to see, correct or delete personal data go to privacy@smhone.com and are answered within the time the law sets.	Review / acceptance pending
+PRIV-9	MUST	Forms ask only for what is needed. No national ID numbers. No file uploads.	Review / acceptance pending
+PRIV-10	MUST	The Vision 2030 logo is not used anywhere on the site unless SMH One holds written approval. Its guidelines require approval for every use.	Review / acceptance pending
+PRIV-11	MUST	Fonts, music and footage on the site are licensed for web use. IBM Plex is open licence. SMH One confirms the rights for each film.	Review / acceptance pending
+PRIV-12	MUST	At handover you deliver a short record of processing: which data, where it is held, who can reach it.	Review / acceptance pending
+PRIV-13	SHOULD	Open calls that accept people under 18 ask for a guardian’s contact and consent.	Review / acceptance pending
+KPI-1	MUST	Event names are used exactly as written here, so reports stay comparable year to year.	Review / acceptance pending
+KPI-2	MUST	No personal data goes into analytics: no names, emails or phone numbers in addresses or event values.	Review / acceptance pending
+KPI-3	MUST	Analytics respects the consent choice. With no consent, only cookieless counts from the server are kept.	Review / acceptance pending
+KPI-4	MUST	The CRM records which enquiries were qualified, so the site is judged on enquiries that lead to work.	Review / acceptance pending
+LAUNCH-1	MUST	One page, at /ar/ by default and at /en/ . Built on the stack in chapter 19 with the design system in chapter 6, so every part of it is reused in June.	Review / acceptance pending
+LAUNCH-2	MUST	About 150 words in each language, the Arabic by a native writer. Real pictures and real film only. A section with nothing real to show is left out.	Review / acceptance pending
+LAUNCH-3	MUST	The rules for speed, accessibility and privacy in chapters 23, 24 and 26 apply. Privacy and cookie notices in both languages go live with the page. Analytics stays off until consent.	Review / acceptance pending
+LAUNCH-4	MUST	Every address of the old site redirects to the launch page with a 301. The WordPress site is taken offline and kept as a backup for 90 days.	Review / acceptance pending
+LAUNCH-5	MUST	Title, description, share image and favicon are in the new brand. On launch day the form and the WhatsApp, phone and email links are each tested on a phone, in both languages.	Review / acceptance pending
+LAUNCH-6	MUST	The page stays until the full site replaces it. Its sections become the sections of Home.	Review / acceptance pending

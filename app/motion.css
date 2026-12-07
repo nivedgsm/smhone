@@ -1,0 +1,61 @@
+﻿:root {
+  --motion-distance: 16px;
+  --motion-reveal-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (max-width: 599px) {
+  :root { --motion-distance: 8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-group(*) {
+    animation-duration: 500ms;
+    animation-timing-function: ease-out;
+  }
+
+  .button:is(:hover, :active, :focus-visible),
+  .chips a:is(:hover, :active, :focus-visible) {
+    animation: control-feedback 180ms ease-out;
+  }
+
+  :is(.nav-dropdown, .mobile-menu)[open] > :is(.dropdown, .mobile-panel),
+  :is(.accordions details, .case-transcript)[open] > :not(summary) {
+    animation: panel-enter 250ms ease-out;
+  }
+
+  @supports (animation-timeline: view()) and (animation-trigger: --card-entry play-once) and (timeline-trigger: --card-entry view() cover) {
+    .motion-card-grid > article {
+      timeline-trigger: --card-entry view() cover;
+      animation: card-enter 500ms var(--motion-reveal-ease) var(--card-delay, 0ms);
+      animation-trigger: --card-entry play-once;
+    }
+
+    .motion-card-grid > article:nth-child(3n + 2) { --card-delay: 70ms; }
+    .motion-card-grid > article:nth-child(3n) { --card-delay: 140ms; }
+    .motion-card-grid > article:focus-within { animation: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none; }
+  .recent-work-preview { display: none; }
+}
+
+@keyframes control-feedback {
+  from { opacity: .8; }
+  to { opacity: 1; }
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-enter {
+  from { opacity: .75; transform: translateY(var(--motion-distance)); }
+  to { opacity: 1; transform: translateY(0); }
+}
