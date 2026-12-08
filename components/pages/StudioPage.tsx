@@ -1,4 +1,5 @@
 import {type LocalPage} from './company-page-types';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {href, label, local, norm, txt} from '../../lib/content';
 import {Media} from '../shared/Media';
 import {BrandFrame} from '../brand/BrandFrame';
@@ -29,10 +30,10 @@ export function StudioPage({l,s,items,search,category}:LocalPage&{search:string;
       </div>
     </section>
     <Section kicker={t('Spaces','المساحات')} title={t('Explore the studio','استكشف الاستوديو')}>
-      {spaces.length?<div className="cards">{spaces.map(x=><article key={x._id}><Media url={x.image} alt={local(x.alt,l)} title={local(x.title,l)}/><h3>{local(x.title,l)}</h3><p>{local(x.summary,l)||local(x.body,l)}</p>{x.file&&<a href={x.file}>{t('View space file','عرض ملف المساحة')} ↗</a>}</article>)}</div>:<p className="muted">{t('Contact us to ask about studio spaces.','تواصل معنا للاستفسار عن مساحات الاستوديو.')}</p>}
+      {spaces.length?<div className="cards">{spaces.map(x=><article key={x._id}><Media url={x.image} alt={local(x.alt,l)} title={local(x.title,l)}/><h3>{local(x.title,l)}</h3><p>{local(x.summary,l)||local(x.body,l)}</p>{x.file&&<a href={x.file}>{t('View space file','عرض ملف المساحة')} <ArrowUpRight /></a>}</article>)}</div>:<p className="muted">{t('Contact us to ask about studio spaces.','تواصل معنا للاستفسار عن مساحات الاستوديو.')}</p>}
     </Section>
     {film?.playbackId&&<Section id="studio-video" title={t('Video tour','جولة بالفيديو')}><Film id={film.playbackId} l={l} poster={film.image||studioPoster} captionAr={film.captionAr} captionEn={film.captionEn}/></Section>}
-    <Section id="studio-tour" kicker={t('360° tour','جولة 360°')} title={t('Look around in 360°','تجوّل بزاوية 360°')}><div className="studio-tour-poster"><Media url={studioPoster} sizes="100vw"/>{s.studioTourUrl&&<a className="button strong" href={s.studioTourUrl}>{t('Open 360° tour','افتح جولة 360°')} ↗</a>}</div>{!s.studioTourUrl&&<p className="muted">{t('The interactive tour is not available yet.','الجولة التفاعلية غير متاحة حالياً.')}</p>}</Section>
+    <Section id="studio-tour" kicker={t('360° tour','جولة 360°')} title={t('Look around in 360°','تجوّل بزاوية 360°')}><div className="studio-tour-poster"><Media url={studioPoster} sizes="100vw"/>{s.studioTourUrl&&<a className="button strong" href={s.studioTourUrl}>{t('Open 360° tour','افتح جولة 360°')} <ArrowUpRight /></a>}</div>{!s.studioTourUrl&&<p className="muted">{t('The interactive tour is not available yet.','الجولة التفاعلية غير متاحة حالياً.')}</p>}</Section>
     <Section kicker={t('Layout','المخطط')} title={t('Floor plan','مخطط الاستوديو')} className="company-form-split"><div>{s.floorPlan?<a href={s.floorPlan} download>{t('Download floor plan (PDF)','تحميل المخطط (PDF)')} ↓</a>:<p className="muted">{t('Ask the studio team for the floor plan.','اطلب المخطط من فريق الاستوديو.')}</p>}</div>{s.floorPlanImage&&<Media url={s.floorPlanImage} alt={t('Studio floor plan','مخطط الاستوديو')}/>}</Section>
     <Section id="equipment" kicker={t('Kit list','قائمة التجهيزات')} title={t('Equipment','المعدات')}>
       {!!categories.length&&<div className="chips">{['',...categories].map(x=>{const q=new URLSearchParams();if(search)q.set('kit',search);if(x)q.set('kitCategory',x);return <a key={x} className={category===x?'selected':undefined} href={href(l,'studio')+(q.size?'?'+q:'')+'#equipment'}>{x||t('All','الكل')}</a>})}</div>}

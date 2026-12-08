@@ -1,4 +1,5 @@
 import {href, local, txt, type Lang} from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {type Item} from '../../lib/cms';
 import {Section} from '../shared/Content';
 import {BrandFrame} from '../brand/BrandFrame';
@@ -27,7 +28,7 @@ export function StudioSection({l,items}:{l:Lang;items:Item[]}) {
       </ul>
       <div className="studio-feature-actions">
         <a className="button quiet" href={studio}>{txt(l,'Tour the studio','تجوّل في الاستوديو')}</a>
-        <a href={`${studio}#studio-booking`}>{txt(l,'Request a booking','اطلب حجزاً')} <span aria-hidden="true">↗</span></a>
+        <a href={`${studio}#studio-booking`}>{txt(l,'Request a booking','اطلب حجزاً')} <ArrowUpRight /></a>
       </div>
     </div>
   </Section>;

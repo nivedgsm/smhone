@@ -1,4 +1,5 @@
 import {href, label, launch, txt, type Lang, type Settings, wa} from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {BrandFrame} from '../brand/BrandFrame';
 
 export function Closing({l,s,path,service,sector}:{l:Lang;s:Settings;path:string;service?:string;sector?:string}) {
@@ -15,7 +16,7 @@ export function Closing({l,s,path,service,sector}:{l:Lang;s:Settings;path:string
     <h2>{txt(l,'Tell us what you need.','أخبرنا بما تحتاج إليه.')}</h2>
     <p className="closing-muted">{txt(l,'We reply within one working day.','نردّ خلال يوم عمل واحد.')}</p>
     <div className="closing-actions">
-      <a className="button primary" href={brief}>{path.startsWith('work/') ? txt(l,'Brief us on a similar project','أخبرنا عن مشروع مماثل') : label(l,'brief')} <span aria-hidden="true">↗</span></a>
+      <a className="button primary" href={brief}>{path.startsWith('work/') ? txt(l,'Brief us on a similar project','أخبرنا عن مشروع مماثل') : label(l,'brief')} <ArrowUpRight /></a>
       {whatsapp&&<a className="button quiet" href={whatsapp}>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
           <path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" strokeWidth="1.25"/>

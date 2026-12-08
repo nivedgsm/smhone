@@ -1,4 +1,5 @@
 import {categoryNames, href, label, local, txt, type Lang} from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {type Item} from '../../lib/cms';
 import {Section} from '../shared/Content';
 import {Media} from '../shared/Media';
@@ -33,7 +34,7 @@ export function HomeInsights({l,articles}:{l:Lang;articles:Item[]}) {
         <p className="eyebrow beam">{txt(l,'Insights','رؤى')}</p>
         <h2>{label(l,'insights')}</h2>
       </div>
-      <a href={href(l,'insights')}>{txt(l,'All articles','جميع المقالات')} <span aria-hidden="true">↗</span></a>
+      <a href={href(l,'insights')}>{txt(l,'All articles','جميع المقالات')} <ArrowUpRight /></a>
     </div>
     <div className="cards">{cards.map(card => {
       const Tag = card.href ? 'a' : 'article';

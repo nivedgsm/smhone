@@ -1,4 +1,5 @@
 import {href, launch, local, sectorNames, serviceName, txt, type Lang} from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {type Item} from '../../lib/cms';
 import {sampleProjects} from '../../lib/sample-projects';
 import {Section} from '../shared/Content';
@@ -30,7 +31,7 @@ export function RecentProductions({l,items}:{l:Lang;items:Item[]}) {
         <p className="eyebrow beam">{txt(l,'Selected work','أعمال مختارة')}</p>
         <h2>{txt(l,'Recent productions','أحدث الإنتاجات')}</h2>
       </div>
-      <a href={launch?'https://smhone.myportfolio.com/':href(l,'work')}>{txt(l,'All work','جميع الأعمال')} <span aria-hidden="true">↗</span></a>
+      <a href={launch?'https://smhone.myportfolio.com/':href(l,'work')}>{txt(l,'All work','جميع الأعمال')} <ArrowUpRight /></a>
     </div>
     <div className="cards motion-card-grid">{cards.map(card => <article key={card.slug} className="recent-production">
       <RecentWorkCard href={card.href} label={card.title} preview={card.preview}>

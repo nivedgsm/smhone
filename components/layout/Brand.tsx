@@ -6,9 +6,8 @@ export function Brand({ l, s, footer = false }: {
 }) {
     const src = (footer ? s.logoBilingual : l === 'ar' ? s.logoAr : s.logoEn) || s.logoBilingual;
     return <a className="brand" href={href(l)} aria-label="SMH One">
-    {src ? <img src={src} alt="SMH One" height={30}/> : (<span className="brand-lockup">
-        <img src="/IMAGES/smh-one-bilingual.webp" alt="SMH One" width={820} height={100}/>
-        <span className="brand-icon" aria-hidden="true"/>
+    {src ? <img src={src} alt="SMH One" height={30}/> : (<span className="brand-lockup" aria-hidden="true">
+        <span className="brand-icon"/>
       </span>)}
   </a>;
 }

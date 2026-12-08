@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {defaultHeroPoster, href, label, launch, local, txt, type Lang, type Settings} from '../../lib/content';
 import {type Item} from '../../lib/cms';
 import {HeroLoop} from '../media/HeroLoop';
@@ -23,7 +24,7 @@ export function HomeHero({l,s,home}:{l:Lang;s:Settings;home?:Item}) {
       <p className="lede">{local(home?.summary,l)||txt(l,'Film, events, music and digital content, made by one team in Jubail for clients across the Kingdom.','الأفلام والفعاليات والموسيقى والمحتوى الرقمي، بفريق واحد في الجبيل لخدمة العملاء في أنحاء المملكة.')}</p>
       <div className="hero-actions">
         {s.showreel&&<Film id={s.showreel} l={l} showreel/>}
-        <a className="button quiet" href={launch?'#contact':href(l,'contact/brief')}>{label(l,'brief')} <span aria-hidden="true">↗</span></a>
+        <a className="button quiet" href={launch?'#contact':href(l,'contact/brief')}>{label(l,'brief')} <ArrowUpRight /></a>
       </div>
       <a className="scroll-cue" href="#services">{txt(l,'Explore','استكشف')} ↓</a>
     </div>

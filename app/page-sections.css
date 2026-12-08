@@ -1179,19 +1179,21 @@ html[dir=rtl] .hero-background {
 .brand-lockup {
   position: relative;
   width: clamp(120px, 16vw, 170px);
+  aspect-ratio: 1488 / 378;
+  /* The 2400px-wide source centers the 1488px-wide lockup. */
+  background: url('/IMAGES/logo/logo-1.PNG') center / 161.29% auto no-repeat;
 }
 
-.brand .brand-lockup img {
-  width: 100%;
-  height: auto;
+.theme.light .brand-lockup {
+  background-image: url('/IMAGES/logo/logo-2.PNG');
 }
 
 .brand-icon {
   position: absolute;
-  left: 44.3%;
-  top: 5%;
-  width: 10.9%;
-  height: 90%;
+  right: 0;
+  top: 0;
+  width: 25%;
+  height: 100%;
 }
 
 .intro {

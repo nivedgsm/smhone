@@ -511,6 +511,11 @@ h2+p,h3+p {
   color: var(--muted);
 }
 
+.arrow-up-right {
+  flex: none;
+  vertical-align: -0.125em;
+}
+
 .arrow {
   position: absolute;
   inset-inline-end: 0;

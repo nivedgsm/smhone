@@ -1,11 +1,12 @@
 import { href, label, launch, nav, services, txt, type Lang, type Settings, wa } from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {PhoneMenu} from './PhoneMenu';
 import { Brand } from './Brand';
 export function Header({ l, s, path }: {
     l: Lang;
     s: Settings;
     path: string;
-}) { const w = wa(l, s, path || 'Home'); return <header className="header"><div className="header-inner"><Brand l={l} s={s}/><nav className="navigation" aria-label={txt(l, 'Main navigation', 'التنقل الرئيسي')}><MobileNavigation l={l} s={s} path={path}/><DesktopNavigation l={l} path={path}/></nav><div className="head-actions"><a className="language" href={href(l === 'ar' ? 'en' : 'ar', path)} lang={l === 'ar' ? 'en' : 'ar'}>{l === 'ar' ? 'English' : 'العربية'}</a>{w && <a className="wa" href={w} aria-label={txt(l, 'WhatsApp', 'واتساب')}>↗</a>}<a className="button primary head-cta" href={launch ? href(l) + '#contact' : href(l, 'contact/brief')}>{label(l, 'brief')}</a></div></div></header>; }
+}) { const w = wa(l, s, path || 'Home'); return <header className="header"><div className="header-inner"><Brand l={l} s={s}/><nav className="navigation" aria-label={txt(l, 'Main navigation', 'التنقل الرئيسي')}><MobileNavigation l={l} s={s} path={path}/><DesktopNavigation l={l} path={path}/></nav><div className="head-actions"><a className="language" href={href(l === 'ar' ? 'en' : 'ar', path)} lang={l === 'ar' ? 'en' : 'ar'}>{l === 'ar' ? 'English' : 'العربية'}</a>{w && <a className="wa" href={w} aria-label={txt(l, 'WhatsApp', 'واتساب')}><ArrowUpRight /></a>}<a className="button primary head-cta" href={launch ? href(l) + '#contact' : href(l, 'contact/brief')}>{label(l, 'brief')}</a></div></div></header>; }
 function MobileNavigation({ l, s, path }: {
     l: Lang;
     s: Settings;

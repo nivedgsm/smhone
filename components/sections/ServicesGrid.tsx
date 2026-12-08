@@ -1,4 +1,5 @@
 import {href, local, serviceImage, services, type Lang} from '../../lib/content';
+import { ArrowUpRight } from '../shared/ArrowUpRight';
 import {type Item} from '../../lib/cms';
 import {Media} from '../shared/Media';
 
@@ -18,7 +19,7 @@ export function ServicesGrid({l,items,links=true}:{l:Lang;items:Item[];links?:bo
     const sizes = index === 0 ? featuredServiceSizes : index === 1 ? wideServiceSizes : standardServiceSizes;
     const inner = <>
       {image&&<Media url={image} alt={local(doc?.alt,l)} sizes={sizes}/>}
-      {links&&<span className="tile-arrow" aria-hidden="true">↗</span>}
+      {links&&<span className="tile-arrow"><ArrowUpRight /></span>}
       <div className="tile-copy">
         <h3>{local(doc?.title,l)||service[l==='ar'?2:1]}</h3>
         <p>{local(doc?.summary,l)||service[l==='ar'?4:3]}</p>
